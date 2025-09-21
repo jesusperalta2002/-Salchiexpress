@@ -1,0 +1,21 @@
+/* src/components/Footer.css */
+.footer-container {
+  background-color: #a55d2a; /* Un tono más oscuro */
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.footer-links {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+.footer-container p {
+  margin: 0;
+  font-size: 0.9rem;
+}

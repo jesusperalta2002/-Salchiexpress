@@ -1,0 +1,21 @@
+/* src/components/Header.css */
+.header-container {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--accent-color);
+}
+.logo-container { display: flex; align-items: center; }
+.header-logo { height: 40px; margin-right: 10px; }
+.logo-text { font-size: 1.5rem; font-weight: bold; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { color: white; text-decoration: none; font-size: 1rem; font-weight: 500; padding-bottom: 5px; }
+.nav-links a.active, .nav-links a:hover { border-bottom: 3px solid var(--accent-color); color: var(--accent-color); }
+.header-actions { display: flex; align-items: center; gap: 1.5rem; }
+.search-bar { display: flex; }
+.search-bar input { border: none; padding: 8px; border-radius: 5px 0 0 5px; }
+.search-bar button { border: none; background-color: white; padding: 8px; cursor: pointer; border-radius: 0 5px 5px 0; }
+.login-btn { background-color: var(--accent-color); color: var(--dark-text); padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; }

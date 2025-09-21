@@ -1,0 +1,66 @@
+.inicio-container {
+  width: 100%;
+}
+
+/* Estilos del Banner de Bienvenida */
+.welcome-banner {
+  background-color: #FFF3E0;
+  color: #333;
+  padding: 40px 20px;
+  margin: 30px auto;
+  max-width: 900px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.welcome-banner h1 {
+  color: #D27D2D;
+  margin-bottom: 15px;
+}
+
+/* Estilos de la Sección de Menú */
+.menu-section {
+  max-width: 1000px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.menu-section h2 {
+  color: white; /* <-- ESTA ES LA ÚNICA LÍNEA QUE CAMBIA */
+  margin-bottom: 30px;
+  font-size: 2em;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.producto-card {
+  background-color: white;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.producto-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.producto-card h3 {
+  color: #D27D2D;
+  padding: 15px 15px 5px 15px;
+  margin: 0;
+}
+
+.producto-card p {
+  padding: 0 15px 15px 15px;
+  font-size: 0.9em;
+  line-height: 1.4;
+}

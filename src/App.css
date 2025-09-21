@@ -1,0 +1,145 @@
+/* --- ESTILOS GENERALES Y NAVEGACIÓN --- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #D27D2D; /* Fondo naranja principal de la página */
+}
+
+.App {
+  color: #333; /* Color de texto por defecto */
+}
+
+/* --- ESTILOS PARA LA BARRA DE NAVEGACIÓN (TEMA NARANJA) --- */
+.app-header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  background-color: #FF8C00; /* <-- CORRECCIÓN: Color naranja vibrante */
+  color: white; /* <-- CORRECCIÓN: Color de texto blanco por defecto en la barra */
+}
+
+.header-logo {
+  height: 50px;
+}
+
+.main-nav {
+  display: flex;
+  gap: 25px;
+}
+
+.main-nav a {
+  color: white; /* <-- CORRECCIÓN: Texto de los links en blanco */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-bar {
+  padding: 8px 12px;
+  border: none; /* <-- CORRECCIÓN: Sin borde */
+  border-radius: 20px;
+  background-color: #FFF3E0; /* <-- CORRECCIÓN: Fondo crema claro */
+}
+
+.nav-button {
+  padding: 8px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid white; /* <-- CORRECCIÓN: Borde blanco para los botones */
+  transition: all 0.2s ease;
+}
+
+.login-button {
+  background-color: transparent; /* <-- CORRECCIÓN: Fondo transparente */
+  color: white;
+}
+.login-button:hover {
+  background-color: white;
+  color: #FF8C00;
+}
+
+.register-button {
+  background-color: white; /* <-- CORRECCIÓN: Fondo blanco */
+  color: #FF8C00; /* <-- CORRECCIÓN: Texto naranja */
+}
+.register-button:hover {
+  opacity: 0.9;
+}
+
+
+/* --- ESTILOS PARA FORMULARIOS (SE MANTIENEN IGUAL) --- */
+.registro-container, .contacto-container, .login-container {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 30px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.login-container {
+  background-color: #f4f4f4;
+  color: #333;
+}
+.login-container h2 {
+  color: #D27D2D;
+}
+.login-container button {
+  background-color: #D27D2D;
+}
+
+.logo {
+  width: 100px;
+  margin-bottom: 25px;
+}
+
+.registro-form, .contacto-form, .login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.registro-form label, .contacto-form label, .login-form label {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.registro-form input, .contacto-form input, .contacto-form textarea, .login-form input {
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #EFEFEF;
+  color: #333;
+  font-size: 1em;
+}
+
+.registro-form button, .contacto-form button, .login-form button {
+  padding: 15px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.registro-form button, .contacto-form button {
+  background-color: #FFD700;
+  color: #333;
+}

@@ -1,0 +1,30 @@
+/* src/components/Auth.css */
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+/* ... (pega aquí el resto de los estilos de Auth.css que te di en la respuesta anterior) ... */
+.auth-form { width: 100%; max-width: 400px; text-align: center; }
+.logo {
+  width: 120px;
+  margin-bottom: 2rem;
+  border-radius: 50%;      /* Hace el logo redondo */
+  background: transparent; /* Quita el fondo */
+  object-fit: cover;       /* Ajusta la imagen dentro del círculo */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08); /* Opcional: sombra suave */
+}
+.auth-form h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.auth-form p { margin-bottom: 2rem; color: var(--secondary-color); }
+.input-group { text-align: left; margin-bottom: 1.5rem; }
+.input-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+.input-group input { width: 100%; padding: 12px; border: none; border-radius: 8px; background-color: var(--secondary-color); color: var(--dark-text); font-size: 1rem; }
+.checkbox-group { display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 0.9rem; }
+.checkbox-group input { margin-right: 10px; }
+.checkbox-group a { color: var(--accent-color); text-decoration: underline; }
+.submit-btn { width: 100%; padding: 15px; border: none; border-radius: 8px; background-color: var(--accent-color); color: var(--dark-text); font-size: 1.2rem; font-weight: bold; cursor: pointer; margin-bottom: 1.5rem; }
+.auth-link { color: var(--secondary-color); }
+.auth-link a { color: var(--accent-color); font-weight: bold; text-decoration: none; }

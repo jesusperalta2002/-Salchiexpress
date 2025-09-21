@@ -1,0 +1,17 @@
+/* src/index.css */
+:root {
+  --primary-color: #C6723A;
+  --secondary-color: #F8F4E1;
+  --accent-color: #FFD93D;
+  --text-color: #FFFFFF;
+  --dark-text: #333;
+}
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+* {
+  box-sizing: border-box;
+}
