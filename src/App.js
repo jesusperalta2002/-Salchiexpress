@@ -1,81 +1,87 @@
-// --- CORRECCIÓN: Quitamos BrowserRouter de esta línea de importación ---
-import { Routes, Route, Link, Navigate } from 'react-router-dom';
-import React, { useState } from 'react';
+import React from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 
-// --- El resto de tus importaciones se queda igual ---
-import Inicio from './components/Inicio.js';
-import Registro from './components/Registro.js';
-import Contacto from './components/Contacto.js';
-import PerfilUsuario from './components/PerfilUsuario.js';
-import Login from './components/Login.js';
-import './App.css';
-import logo from './assets/logo-salchiexpress.png';
+// Importar componentes de la aplicación
+import Navbar from './components/Navbar';
+import Registro from './components/Registro';
+import Login from './components/Login'; // CORRECCIÓN: 'Login' ahora empieza con mayúscula
+import Menu from './components/Menu';
+import Inicio from './components/Inicio';
+import Contacto from './components/Contacto';
+import PerfilUsuario from './components/PerfilUsuario';
+import AdminEmployeePanel from './components/AdminEmployeePanel';
 
-function App() {
-  // --- Toda tu lógica se queda igual ---
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [currentUser, setCurrentUser] = useState(null);
 
-  const handleLogin = () => {
-    const usuarioSimulado = {
-      nombre: 'Jesús Peralta',
-      email: 'jesus.p@correo.com',
-      celular: '3001234567'
-    };
-    setCurrentUser(usuarioSimulado);
-    setIsLoggedIn(true);
-  };
-  
-  const handleLogout = () => {
-    setCurrentUser(null);
-    setIsLoggedIn(false);
-  };
+// Componente para proteger rutas de usuario autenticado
+const ProtectedRoute = ({ children }) => {
+  const userInfo = JSON.parse(localStorage.getItem('userInfo'));
+  if (!userInfo) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+};
 
+// Componente para proteger rutas solo para admin
+const AdminRoute = ({ children }) => {
+  const userInfo = JSON.parse(localStorage.getItem('userInfo'));
+  // Verifica que el usuario exista y que su rol sea 'admin'
+  if (!userInfo || userInfo.role !== 'admin') {
+    // Si no es admin, lo redirige a la página de inicio
+    return <Navigate to="/" replace />;
+  }
+  return children;
+};
+
+const App = () => {
   return (
-    // --- CORRECCIÓN: Eliminamos la etiqueta <BrowserRouter> de aquí ---
     <div className="App">
-      <header className="app-header-nav">
-        <Link to="/">
-          <img src={logo} alt="SalchiExpress Logo" className="header-logo" />
-        </Link>
-        <nav className="main-nav">
-          <Link to="/">Inicio</Link>
-          <Link to="/menu">Menú</Link>
-          <Link to="/promociones">Promociones</Link>
-          <Link to="/sobre-nosotros">Sobre Nosotros</Link>
-          <Link to="/contacto">Contacto</Link>
-        </nav>
-        <div className="header-right">
-          <input type="text" placeholder="Buscar..." className="search-bar" />
-          {isLoggedIn ? (
-            <>
-              <Link to="/perfil" className="nav-button">Mi Perfil</Link>
-              <Link to="/" onClick={handleLogout} className="nav-button register-button">Cerrar Sesión</Link>
-            </>
-          ) : (
-            <>
-              <Link to="/login" className="nav-button login-button">Iniciar sesión</Link>
-              <Link to="/registro" className="nav-button register-button">Registrarse</Link>
-            </>
-          )}
-        </div>
-      </header>
-      
-      <main>
+      <Navbar /> 
+
+      <main className="pt-4">
         <Routes>
+          {/* 1. Rutas Públicas */}
           <Route path="/" element={<Inicio />} />
           <Route path="/registro" element={<Registro />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/contacto" element={<Contacto />} />
-          <Route path="/login" element={<Login onLogin={handleLogin} />} />
+          
+          {/* 2. Rutas Protegidas (Requieren sesión activa) */}
+          <Route 
+            path="/menu" 
+            element={
+              <ProtectedRoute>
+                <Menu />
+              </ProtectedRoute>
+            } 
+          />
           <Route 
             path="/perfil" 
-            element={isLoggedIn ? <PerfilUsuario usuario={currentUser} /> : <Navigate to="/login" />} 
+            element={
+              <ProtectedRoute>
+                <PerfilUsuario />
+              </ProtectedRoute>
+            } 
           />
+
+          {/* --- RUTA DE ADMINISTRADOR AÑADIDA --- */}
+          {/* Esta ruta solo será accesible para usuarios con rol 'admin' */}
+          <Route
+            path="/admin/empleados"
+            element={
+              <AdminRoute>
+                <AdminEmployeePanel />
+              </AdminRoute>
+            }
+          />
+          
+          {/* Puedes añadir más rutas públicas/protegidas aquí */}
+          <Route path="/promociones" element={<Inicio />} />
+          <Route path="/sobre-nosotros" element={<Inicio />} />
+          
         </Routes>
       </main>
     </div>
-    // --- CORRECCIÓN: Y eliminamos la etiqueta de cierre </BrowserRouter> de aquí ---
   );
-}
+};
 
 export default App;
